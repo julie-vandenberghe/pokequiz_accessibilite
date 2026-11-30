@@ -7,7 +7,6 @@ xcuserdata
 local.properties
 .idea
 .DS_Store
-captures
 .externalNativeBuild
 .cxx
 *.xcodeproj/*
