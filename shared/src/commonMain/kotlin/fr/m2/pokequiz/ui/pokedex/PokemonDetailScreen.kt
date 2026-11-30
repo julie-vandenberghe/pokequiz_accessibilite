@@ -1,6 +1,5 @@
 package fr.m2.pokequiz.ui.pokedex
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -21,13 +20,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import fr.m2.pokequiz.resources.Res
 import fr.m2.pokequiz.resources.back
 import fr.m2.pokequiz.resources.detail_types
+import fr.m2.pokequiz.resources.pokemon_artwork
 import fr.m2.pokequiz.resources.pokemon_number
+import fr.m2.pokequiz.resources.pokemon_number_spoken
 import fr.m2.pokequiz.ui.PokemonImage
 import fr.m2.pokequiz.ui.theme.onTypeColor
 import fr.m2.pokequiz.ui.theme.typeColor
@@ -49,11 +51,14 @@ fun PokemonDetailScreen(
             url = pokemon.imageUrl,
             grayscale = false,
             modifier = Modifier.widthIn(max = 320.dp).fillMaxWidth().aspectRatio(1f),
+            contentDescription = stringResource(Res.string.pokemon_artwork, pokemon.nameFr),
         )
+        val numberSpoken = stringResource(Res.string.pokemon_number_spoken, pokemon.id)
         Text(
             text = stringResource(Res.string.pokemon_number, pokemon.id),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.semantics { contentDescription = numberSpoken },
         )
         Text(
             text = pokemon.nameFr,
@@ -65,15 +70,18 @@ fun PokemonDetailScreen(
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Text(stringResource(Res.string.detail_types), style = MaterialTheme.typography.titleSmall)
+        Text(
+            text = stringResource(Res.string.detail_types),
+            style = MaterialTheme.typography.titleSmall,
+            modifier = Modifier.semantics { heading() },
+        )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             pokemon.types.forEach { type -> TypeChip(type) }
         }
         Spacer(Modifier.height(8.dp))
-        Text(
-            text = stringResource(Res.string.back),
-            modifier = Modifier.clickable(onClick = onBack).padding(4.dp),
-        )
+        OutlinedButton(onClick = onBack) {
+            Text(stringResource(Res.string.back))
+        }
     }
 }
 

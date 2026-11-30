@@ -21,7 +21,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -29,7 +31,9 @@ import fr.m2.pokequiz.resources.Res
 import fr.m2.pokequiz.resources.next_question
 import fr.m2.pokequiz.resources.points
 import fr.m2.pokequiz.resources.points_gained
+import fr.m2.pokequiz.resources.pokemon_artwork
 import fr.m2.pokequiz.resources.question_progress
+import fr.m2.pokequiz.resources.question_progress_spoken
 import fr.m2.pokequiz.resources.reveal_answer
 import fr.m2.pokequiz.resources.reveal_correct
 import fr.m2.pokequiz.resources.reveal_hint_used
@@ -63,9 +67,11 @@ fun RevealContent(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
+        val progressSpoken = stringResource(Res.string.question_progress_spoken, index + 1, total)
         Text(
             text = stringResource(Res.string.question_progress, index + 1, total),
             style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.semantics { contentDescription = progressSpoken },
         )
         Surface(color = feedbackColor, contentColor = Color.White, shape = MaterialTheme.shapes.medium) {
             Text(
@@ -73,13 +79,17 @@ fun RevealContent(
                 style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier
                     .padding(horizontal = 24.dp, vertical = 12.dp)
-                    .clearAndSetSemantics {},
+                    .semantics {
+                        heading()
+                        liveRegion = LiveRegionMode.Polite
+                    },
             )
         }
         PokemonImage(
             url = result.pokemon.imageUrl,
             grayscale = !revealed,
             modifier = Modifier.size(240.dp),
+            contentDescription = stringResource(Res.string.pokemon_artwork, result.pokemon.nameFr),
         )
         Text(
             text = stringResource(Res.string.reveal_answer, result.pokemon.nameFr),
@@ -95,7 +105,7 @@ fun RevealContent(
         Text(
             text = pluralStringResource(Res.plurals.points_gained, result.points, result.points),
             style = MaterialTheme.typography.titleLarge,
-            color = feedbackColor,
+            color = MaterialTheme.colorScheme.onSurface,
         )
         if (result.hintUsed) {
             Text(stringResource(Res.string.reveal_hint_used), style = MaterialTheme.typography.bodyMedium)

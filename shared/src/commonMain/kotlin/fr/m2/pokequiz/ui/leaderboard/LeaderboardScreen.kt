@@ -28,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -44,6 +45,7 @@ import fr.m2.pokequiz.resources.leaderboard_empty
 import fr.m2.pokequiz.resources.leaderboard_points
 import fr.m2.pokequiz.resources.leaderboard_pseudo
 import fr.m2.pokequiz.resources.leaderboard_rank
+import fr.m2.pokequiz.resources.leaderboard_rank_spoken
 import fr.m2.pokequiz.resources.leaderboard_streak
 import fr.m2.pokequiz.resources.leaderboard_time
 import fr.m2.pokequiz.resources.points
@@ -171,13 +173,18 @@ private fun ScoreRow(row: LeaderboardRow) {
     Surface(
         color = container,
         shape = MaterialTheme.shapes.medium,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("#${row.rank}", Modifier.width(RankWidth), fontWeight = FontWeight.Bold)
+            val rankSpoken = stringResource(Res.string.leaderboard_rank_spoken, row.rank)
+            Text(
+                text = "#${row.rank}",
+                modifier = Modifier.width(RankWidth).semantics { contentDescription = rankSpoken },
+                fontWeight = FontWeight.Bold,
+            )
             Column(Modifier.weight(1f)) {
                 Text(
                     text = score.pseudo,

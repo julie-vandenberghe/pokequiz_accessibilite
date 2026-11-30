@@ -12,6 +12,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -27,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import fr.m2.pokequiz.resources.Res
 import fr.m2.pokequiz.resources.points
 import fr.m2.pokequiz.resources.pseudo_label
+import fr.m2.pokequiz.resources.pseudo_placeholder
 import fr.m2.pokequiz.resources.pseudo_save
 import fr.m2.pokequiz.resources.pseudo_title
 import fr.m2.pokequiz.resources.total_time
@@ -72,9 +74,10 @@ fun EnterPseudoContent(
             value = pseudo,
             onValueChange = onPseudoChange,
             label = { Text(stringResource(Res.string.pseudo_label)) },
+            placeholder = { Text(stringResource(Res.string.pseudo_placeholder)) },
             singleLine = true,
             isError = error != null,
-            supportingText = null,
+            supportingText = error?.let { message -> { Text(message) } },
             keyboardOptions = KeyboardOptions(
                 capitalization = KeyboardCapitalization.Words,
                 autoCorrectEnabled = false,
@@ -86,6 +89,10 @@ fun EnterPseudoContent(
         Button(
             onClick = onSave,
             enabled = pseudo.isNotBlank(),
+            colors = ButtonDefaults.buttonColors(
+                disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            ),
             modifier = Modifier.testTag("pseudo_save"),
         ) {
             Text(stringResource(Res.string.pseudo_save))

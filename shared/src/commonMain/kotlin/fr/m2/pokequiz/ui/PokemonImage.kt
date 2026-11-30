@@ -7,7 +7,6 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
@@ -26,10 +25,6 @@ import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.layout.ContentScale
 import coil3.compose.AsyncImage
 import coil3.compose.AsyncImagePainter
-import fr.m2.pokequiz.resources.Res
-import fr.m2.pokequiz.resources.mystery_pokemon
-import fr.m2.pokequiz.resources.pokemon_artwork
-import org.jetbrains.compose.resources.stringResource
 
 internal fun pokemonImageSaturation(grayscale: Boolean): Float =
     if (grayscale) 0f else 1f
@@ -40,6 +35,7 @@ fun PokemonImage(
     grayscale: Boolean,
     modifier: Modifier = Modifier,
     silhouette: Boolean = false,
+    contentDescription: String? = null,
 ) {
     val saturation by animateFloatAsState(
         targetValue = pokemonImageSaturation(grayscale),
@@ -48,7 +44,7 @@ fun PokemonImage(
     )
     var loading by remember(url) { mutableStateOf(true) }
 
-    Box(modifier.clickable {}) {
+    Box(modifier) {
         if (loading) {
             Box(
                 Modifier
@@ -59,9 +55,7 @@ fun PokemonImage(
         }
         AsyncImage(
             model = url,
-            contentDescription = if (grayscale) url else stringResource(
-                Res.string.pokemon_artwork,
-            ),
+            contentDescription = contentDescription,
             colorFilter = when {
                 silhouette -> ColorFilter.tint(MaterialTheme.colorScheme.onSurface, BlendMode.SrcIn)
                 saturation < 1f -> ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(saturation) })

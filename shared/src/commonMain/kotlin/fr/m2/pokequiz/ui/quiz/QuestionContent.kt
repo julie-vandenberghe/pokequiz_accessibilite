@@ -1,7 +1,6 @@
 package fr.m2.pokequiz.ui.quiz
 
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,6 +15,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -26,6 +26,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
@@ -35,7 +37,11 @@ import androidx.compose.ui.unit.dp
 import fr.m2.pokequiz.resources.Res
 import fr.m2.pokequiz.resources.answer_label
 import fr.m2.pokequiz.resources.bonus_hint
+import fr.m2.pokequiz.resources.answer_placeholder
 import fr.m2.pokequiz.resources.elapsed_label
+import fr.m2.pokequiz.resources.elapsed_spoken
+import fr.m2.pokequiz.resources.mystery_pokemon
+import fr.m2.pokequiz.resources.question_progress_spoken
 import fr.m2.pokequiz.resources.hint_button
 import fr.m2.pokequiz.resources.hint_label
 import fr.m2.pokequiz.resources.points
@@ -44,6 +50,8 @@ import fr.m2.pokequiz.resources.question_prompt
 import fr.m2.pokequiz.resources.submit
 import fr.m2.pokequiz.ui.PokemonImage
 import fr.m2.pokequiz.ui.formatDuration
+import fr.m2.pokequiz.ui.minutesPart
+import fr.m2.pokequiz.ui.secondsPart
 import fr.m2.pokequizz.domain.Pokemon
 import fr.m2.pokequizz.domain.ScoreCalculator
 import org.jetbrains.compose.resources.pluralStringResource
@@ -80,9 +88,11 @@ fun QuestionContent(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                val progressSpoken = stringResource(Res.string.question_progress_spoken, index + 1, total)
                 Text(
                     text = stringResource(Res.string.question_progress, index + 1, total),
                     style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.semantics { contentDescription = progressSpoken },
                 )
                 Text(
                     text = pluralStringResource(Res.plurals.points, totalPoints, totalPoints),
@@ -92,7 +102,7 @@ fun QuestionContent(
             }
             LinearProgressIndicator(
                 progress = { index / total.toFloat() },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().clearAndSetSemantics {},
             )
             Text(
                 text = stringResource(Res.string.elapsed_label, formatDuration(elapsed)),
@@ -106,13 +116,13 @@ fun QuestionContent(
             LinearProgressIndicator(
                 progress = { bonusProgress },
                 color = MaterialTheme.colorScheme.tertiary,
-                modifier = Modifier.fillMaxWidth().testTag("quiz_bonus"),
+                modifier = Modifier.fillMaxWidth().clearAndSetSemantics {}.testTag("quiz_bonus"),
             )
             if (elapsed < ScoreCalculator.FAST_THRESHOLD) {
                 Text(
                     text = stringResource(Res.string.bonus_hint),
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.tertiary,
+                    color = MaterialTheme.colorScheme.onSurface,
                 )
             }
             PokemonImage(
@@ -120,15 +130,18 @@ fun QuestionContent(
                 grayscale = true,
                 modifier = Modifier.size(240.dp).testTag("quiz_image"),
                 silhouette = silhouette,
+                contentDescription = stringResource(Res.string.mystery_pokemon),
             )
             Text(
                 text = stringResource(Res.string.question_prompt),
                 style = MaterialTheme.typography.headlineSmall,
+                modifier = Modifier.semantics { heading() },
             )
             OutlinedTextField(
                 value = input,
                 onValueChange = onInputChange,
-                placeholder = { Text(stringResource(Res.string.answer_label)) },
+                label = { Text(stringResource(Res.string.answer_label)) },
+                placeholder = { Text(stringResource(Res.string.answer_placeholder)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(
                     capitalization = KeyboardCapitalization.None,
@@ -147,17 +160,20 @@ fun QuestionContent(
                 )
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(
-                    text = stringResource(Res.string.hint_button),
-                    style = MaterialTheme.typography.labelSmall,
-                    modifier = Modifier
-                        .clickable(enabled = hint == null, onClick = onHint)
-                        .padding(4.dp)
-                        .testTag("quiz_hint"),
-                )
+                OutlinedButton(
+                    onClick = onHint,
+                    enabled = hint == null,
+                    modifier = Modifier.testTag("quiz_hint"),
+                ) {
+                    Text(stringResource(Res.string.hint_button))
+                }
                 Button(
                     onClick = onSubmit,
                     enabled = canSubmit,
+                    colors = ButtonDefaults.buttonColors(
+                        disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                        disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    ),
                     modifier = Modifier.weight(1f).testTag("quiz_submit"),
                 ) {
                     Text(stringResource(Res.string.submit))

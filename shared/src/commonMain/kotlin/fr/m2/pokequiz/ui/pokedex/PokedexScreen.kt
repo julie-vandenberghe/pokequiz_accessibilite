@@ -26,14 +26,14 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import fr.m2.pokequiz.resources.Res
 import fr.m2.pokequiz.resources.pokedex_count
 import fr.m2.pokequiz.resources.pokemon_number
+import fr.m2.pokequiz.resources.pokemon_number_spoken
 import fr.m2.pokequiz.resources.retry
 import fr.m2.pokequiz.ui.PokemonImage
 import fr.m2.pokequiz.ui.UiError
@@ -81,7 +81,7 @@ fun PokedexScreen(
         item(key = "header", span = { GridItemSpan(maxLineSpan) }) {
             Text(
                 text = pluralStringResource(Res.plurals.pokedex_count, items.size, items.size),
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp),
+                style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -114,9 +114,10 @@ private fun PagingFooter(isLoading: Boolean, error: UiError?, onRetry: () -> Uni
 
 @Composable
 private fun PokemonCard(pokemon: PokemonSummary, onClick: () -> Unit) {
+    val numberSpoken = stringResource(Res.string.pokemon_number_spoken, pokemon.id)
     ElevatedCard(
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = "carte" },
+        modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
     ) {
         Column(Modifier.padding(12.dp)) {
             PokemonImage(
@@ -128,6 +129,7 @@ private fun PokemonCard(pokemon: PokemonSummary, onClick: () -> Unit) {
                 text = stringResource(Res.string.pokemon_number, pokemon.id),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.semantics { contentDescription = numberSpoken },
             )
             Text(
                 text = pokemon.name,

@@ -34,8 +34,15 @@
     <string name="leaderboard_title">Leaderboard</string>
     <string name="pokemon_number">No. %1$d</string>
     <string name="detail_types">Types</string>
-    <string name="mystery_pokemon">Pokémon mystère</string>
-    <string name="pokemon_artwork">Illustration officielle du Pokémon</string>
+    <string name="mystery_pokemon">Silhouette of a mystery Pokémon</string>
+    <string name="pokemon_artwork">Artwork of %1$s</string>
+    <string name="answer_placeholder">E.g. Pikachu</string>
+    <string name="pseudo_placeholder">E.g. Ash</string>
+    <string name="question_progress_spoken">Question %1$d of %2$d</string>
+    <string name="pokemon_number_spoken">Number %1$d</string>
+    <string name="elapsed_spoken">Elapsed time: %1$d min %2$d s</string>
+    <string name="total_time_spoken">Total time: %1$d min %2$d s</string>
+    <string name="leaderboard_rank_spoken">Rank %1$d</string>
     <string name="question_progress">Question %1$d / %2$d</string>
     <string name="question_prompt">Who’s that Pokémon?</string>
     <string name="answer_label">Nom français</string>

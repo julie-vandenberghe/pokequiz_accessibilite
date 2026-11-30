@@ -6,7 +6,7 @@
     <string name="home_pokedex">Pokédex</string>
     <string name="home_leaderboard">Classement</string>
     <string name="home_silhouette">Mode expert : silhouette</string>
-    <string name="back">&lt;</string>
+    <string name="back">Retour</string>
     <string name="loading">Chargement…</string>
     <string name="retry">Réessayer</string>
     <string name="home_question_count">%1$d questions</string>
@@ -34,8 +34,8 @@
     <string name="leaderboard_title">Classement</string>
     <string name="pokemon_number">N° %1$d</string>
     <string name="detail_types">Types</string>
-    <string name="mystery_pokemon">image</string>
-    <string name="pokemon_artwork">img_artwork_png</string>
+    <string name="mystery_pokemon">Silhouette d’un Pokémon mystère</string>
+    <string name="pokemon_artwork">Illustration de %1$s</string>
     <string name="question_progress">Question %1$d / %2$d</string>
     <string name="question_prompt">Quel est ce Pokémon ?</string>
     <string name="answer_label">Nom français</string>
@@ -43,6 +43,14 @@
     <string name="hint_label">Indice : %1$s</string>
     <string name="submit">Valider</string>
     <string name="elapsed_label">Temps : %1$s</string>
+
+    <string name="answer_placeholder">Ex. : Pikachu</string>
+    <string name="pseudo_placeholder">Ex. : Sacha</string>
+    <string name="question_progress_spoken">Question %1$d sur %2$d</string>
+    <string name="pokemon_number_spoken">Numéro %1$d</string>
+    <string name="elapsed_spoken">Temps écoulé : %1$d min %2$d s</string>
+    <string name="total_time_spoken">Temps total : %1$d min %2$d s</string>
+    <string name="leaderboard_rank_spoken">Rang %1$d</string>
 
     <string name="reveal_correct">Bonne réponse !</string>
     <string name="reveal_wrong">Mauvaise réponse</string>
