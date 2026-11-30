@@ -134,37 +134,37 @@ Nombre de suggestions affichées par Accessibility Scanner pour chaque écran, a
 
 **Accueil** (clair puis sombre) : titre en doublon, libellé « 10 questions » à faible contraste.
 
-![Accueil clair](captures/accueil_claire.jpg)
-![Accueil sombre](captures/accueil_sombre.jpg)
+<img src="captures/accueil_claire.jpg" alt="Accueil clair" width="300">
+<img src="captures/accueil_sombre.jpg" alt="Accueil sombre" width="300">
 
 **Quiz – question** : « Temps » sans texte visible dans le libellé, contraste du bouton « Valider », texte jaune « Bonus +1 », libellé du champ.
 
-![Quiz question](captures/question_claire.jpg)
+<img src="captures/question_claire.jpg" alt="Quiz question" width="300">
 
 **Quiz – réponse** : texte « Votre réponse » peu contrasté.
 
-![Quiz réponse](captures/reponse_claire.jpg)
+<img src="captures/reponse_claire.jpg" alt="Quiz réponse" width="300">
 
 **Choisir un pseudo** (clair puis sombre) : contraste du bouton « Enregistrer » désactivé.
 
-![Pseudo clair](captures/resultat_claire.jpg)
-![Pseudo sombre](captures/resultat_sombre.jpg)
+<img src="captures/resultat_claire.jpg" alt="Pseudo clair" width="300">
+<img src="captures/resultat_sombre.jpg" alt="Pseudo sombre" width="300">
 
 **Pokédex** (clair puis sombre) : cartes, champ de recherche et compteur peu contrastés.
 
-![Pokédex clair](captures/liste_pokemon_claire.jpg)
-![Pokédex sombre](captures/liste_pokemon_sombre.jpg)
+<img src="captures/liste_pokemon_claire.jpg" alt="Pokédex clair" width="300">
+<img src="captures/liste_pokemon_sombre.jpg" alt="Pokédex sombre" width="300">
 
 **Fiche Pokémon** (clair puis sombre) : numéro et nom anglais peu contrastés, texte blanc sur le type « Grass ».
 
-![Fiche clair](captures/detail_pokemon_claire.jpg)
-![Fiche sombre](captures/detail_pokemon_sombre.jpg)
+<img src="captures/detail_pokemon_claire.jpg" alt="Fiche clair" width="300">
+<img src="captures/detail_pokemon_sombre.jpg" alt="Fiche sombre" width="300">
 
 ### 3.1 Faux positif (Pokédex)
 
 Après corrections, le Scanner signale encore **2 suggestions** sur l'écran Pokédex : il indique que le libellé des deux cartes du bas (encadrées en orange) n'est **pas entièrement visible**. C'est un **faux positif** : ces cartes sont simplement **coupées par le bord de l'écran**, car elles se trouvent dans une liste défilante (`LazyVerticalGrid`) et dépassent de la zone visible. Elles s'affichent en entier dès qu'on fait défiler, et leur libellé est correct (« Numéro 7, Squirtle » par exemple). Il n'y a donc rien à corriger dans le code.
 
-![Faux positif Scanner sur le Pokédex](captures/faux-positif.png)
+<img src="captures/faux-positif.png" alt="Faux positif Scanner sur le Pokédex" width="300">
 
 ---
 
