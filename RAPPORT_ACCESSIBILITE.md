@@ -15,7 +15,7 @@ Démarche :
 2. Corrections dans le code.
 3. Nouveau scan pour vérifier que plus aucune anomalie n'est détectée sur l'écran.
 
-> 📸 *TODO ajouter captures Accessibility Scanner AVANT / APRÈS pour chaque écran.*
+Les captures Accessibility Scanner (thèmes clair et sombre) sont dans le dossier `captures/` et présentées en section 3.
 
 ---
 
@@ -121,14 +121,44 @@ Text(text = "Temps : 1:05")
 
 Nombre de suggestions affichées par Accessibility Scanner pour chaque écran, avant et après les corrections.
 
-| Écran | Problèmes Scanner avant | Après |
-|---|---|---|
-| Accueil | … | 0 |
-| Quiz | … | 0 |
-| Résultat | … | 0 |
-| Pokédex | … | 0 (2 faux positifs, voir 3.1) |
-| Fiche Pokémon | … | 0 |
-| Classement | … | 0 |
+| Écran | Avant (thème clair) | Avant (thème sombre) | Après |
+|---|---|---|---|
+| Accueil | 2 | 1 | 0 |
+| Quiz (question) | 4 | – | 0 |
+| Quiz (réponse) | 1 | – | 0 |
+| Choisir un pseudo | 1 | 1 | 0 |
+| Pokédex | 11 | 9 | 0 (2 faux positifs, voir 3.1) |
+| Fiche Pokémon | 3 | 1 | 0 |
+
+### Captures avant corrections
+
+**Accueil** (clair puis sombre) : titre en doublon, libellé « 10 questions » à faible contraste.
+
+![Accueil clair](captures/accueil_claire.jpg)
+![Accueil sombre](captures/accueil_sombre.jpg)
+
+**Quiz – question** : « Temps » sans texte visible dans le libellé, contraste du bouton « Valider », texte jaune « Bonus +1 », libellé du champ.
+
+![Quiz question](captures/question_claire.jpg)
+
+**Quiz – réponse** : texte « Votre réponse » peu contrasté.
+
+![Quiz réponse](captures/reponse_claire.jpg)
+
+**Choisir un pseudo** (clair puis sombre) : contraste du bouton « Enregistrer » désactivé.
+
+![Pseudo clair](captures/resultat_claire.jpg)
+![Pseudo sombre](captures/resultat_sombre.jpg)
+
+**Pokédex** (clair puis sombre) : cartes, champ de recherche et compteur peu contrastés.
+
+![Pokédex clair](captures/liste_pokemon_claire.jpg)
+![Pokédex sombre](captures/liste_pokemon_sombre.jpg)
+
+**Fiche Pokémon** (clair puis sombre) : numéro et nom anglais peu contrastés, texte blanc sur le type « Grass ».
+
+![Fiche clair](captures/detail_pokemon_claire.jpg)
+![Fiche sombre](captures/detail_pokemon_sombre.jpg)
 
 ### 3.1 Faux positif (Pokédex)
 
